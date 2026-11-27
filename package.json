@@ -1,0 +1,33 @@
+{
+	"name": "2027",
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview",
+		"lint": "biome check --write",
+		"add": "tsx ./add-media"
+	},
+	"dependencies": {
+		"react": "~19.3.1",
+		"react-dom": "~19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.4",
+		"@inquirer/prompts": "~8.7.5",
+		"@types/lodash.deburr": "^4.1.9",
+		"@types/react": "~19.3.0",
+		"@types/react-dom": "~19.3.0",
+		"@types/superagent": "~8.1.11",
+		"@vitejs/plugin-react": "~6.1.2",
+		"esbuild": "^0.28.2",
+		"globals": "~17.13.0",
+		"lodash.deburr": "^4.1.0",
+		"sharp": "~0.35.5",
+		"superagent": "~10.4.1",
+		"tsx": "~4.23.15",
+		"typescript": "~7.0.2",
+		"vite": "~8.3.5"
+	}
+}

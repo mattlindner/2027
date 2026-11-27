@@ -1,0 +1,51 @@
+.calendar {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.calendar h1 {
+	text-align: center;
+	font-weight: 800;
+	margin: 0 0 0.5rem;
+}
+
+.weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	text-align: center;
+	font-size: 0.85rem;
+	font-weight: 500;
+	margin-bottom: 0.25rem;
+}
+
+/* Desktop: a 7-column grid, like a real calendar. */
+ul.days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 0.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@media screen and (max-width: 999px) {
+	.calendar h1 {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		padding: 0.25rem 0;
+		background: rgba(255, 255, 255, 0.6);
+		border-radius: 8px;
+	}
+
+	.weekdays {
+		display: none;
+	}
+
+	/* Mobile: a single list. column-reverse shows the newest day at the top. */
+	ul.days {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 0.5rem;
+	}
+}

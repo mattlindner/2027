@@ -1,0 +1,54 @@
+/* Glass container for one month, same look as 2026-media's .week. */
+.month {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 2rem;
+	width: min(90vw, 1400px);
+	box-sizing: border-box;
+	margin: 0.5rem 0;
+	padding: 1rem;
+	background: rgba(255, 255, 255, 0.25);
+	box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.compliance {
+	flex: 0 0 auto;
+	width: 9rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	justify-content: center;
+	font-size: 1.3em;
+	white-space: nowrap;
+}
+
+.compliance .met {
+	font-weight: 800;
+}
+
+.compliance .met::after {
+	content: " ✓";
+}
+
+@media screen and (max-width: 999px) {
+	.month {
+		flex-direction: column;
+		align-items: stretch;
+		width: 90vw;
+		gap: 1rem;
+	}
+
+	.compliance {
+		flex-direction: row;
+		flex-wrap: wrap;
+		width: 100%;
+		justify-content: space-around;
+		gap: 0.5rem;
+		font-size: 1em;
+	}
+}
