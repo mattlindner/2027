@@ -1,16 +1,17 @@
 import { useEffect } from "react"
 import type { Media } from "../media"
+import { formatLongDate } from "../util/dates"
 import { getImageUrl, getMediaLabels, getMediaLink } from "../util/mediaLabels"
 import "./Popup.css"
 
 type PopupProps = {
-	selected: { label: string; media: Media[] } | null
+	media: Media | null
 	closeModal: () => void
 }
 
-const Popup = ({ selected, closeModal }: PopupProps) => {
+const Popup = ({ media, closeModal }: PopupProps) => {
 	useEffect(() => {
-		if (!selected) return
+		if (!media) return
 
 		const onKeyDown = ({ key }: KeyboardEvent) => {
 			if (key === "Escape") closeModal()
@@ -18,9 +19,13 @@ const Popup = ({ selected, closeModal }: PopupProps) => {
 
 		window.addEventListener("keydown", onKeyDown)
 		return () => window.removeEventListener("keydown", onKeyDown)
-	}, [selected, closeModal])
+	}, [media, closeModal])
 
-	if (!selected) return null
+	if (!media) return null
+
+	const { titleLabel, title, subtitleLabel, subtitle } = getMediaLabels(media)
+	const link = getMediaLink(media)
+	const image = <img src={getImageUrl(media.image)} alt={title} />
 
 	return (
 		<div className="modal">
@@ -29,37 +34,25 @@ const Popup = ({ selected, closeModal }: PopupProps) => {
 				<button type="button" className="modal-close" onClick={closeModal} aria-label="Close">
 					x
 				</button>
-				<h1>{selected.label}</h1>
-				<div>
-					{selected.media.map((item, index) => {
-						const { titleLabel, title, subtitleLabel, subtitle } = getMediaLabels(item)
-						const link = getMediaLink(item)
-						const image = <img src={getImageUrl(item.image)} alt={title} />
-						return (
-							<div key={`${item.date}-${item.image}`}>
-								{index > 0 ? <hr /> : null}
-								<div className="popup-album">
-									{link ? (
-										<a href={link} target="_blank" rel="noreferrer">
-											{image}
-										</a>
-									) : (
-										image
-									)}
-									<div className="popup-info">
-										<div>{titleLabel}:</div>
-										<div>
-											<span className="big">{title}</span>
-										</div>
-										<div>{subtitleLabel}:</div>
-										<div>
-											<span className="big">{subtitle}</span>
-										</div>
-									</div>
-								</div>
-							</div>
-						)
-					})}
+				<h1>{formatLongDate(media.date)}</h1>
+				<div className="popup-album">
+					{link ? (
+						<a href={link} target="_blank" rel="noreferrer">
+							{image}
+						</a>
+					) : (
+						<span className="popup-image">{image}</span>
+					)}
+					<div className="popup-info">
+						<div>{titleLabel}:</div>
+						<div>
+							<span className="big">{title}</span>
+						</div>
+						<div>{subtitleLabel}:</div>
+						<div>
+							<span className="big">{subtitle}</span>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
