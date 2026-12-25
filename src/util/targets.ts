@@ -11,6 +11,13 @@ export const TARGETS: Record<MediaType, number> = {
 	place: 1,
 }
 
+export const GROUP_LABELS: Record<MediaType, string> = {
+	music: "Albums",
+	film: "Films",
+	concert: "Concerts",
+	place: "Places",
+}
+
 export const ICONS: Record<MediaType, string> = {
 	music: "🎵",
 	film: "🎥",
