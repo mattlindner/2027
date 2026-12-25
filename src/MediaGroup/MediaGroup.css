@@ -23,21 +23,40 @@
 	}
 }
 
-/* Concerts and places are squares the size of an album, two per row. */
+/* Concerts and places are squares a bit bigger than an album, up to two per row, each group reserving room for two. */
 .group-concert,
 .group-place {
-	--slot-width: calc(var(--item-size) * 0.75);
-	--slot-height: calc(var(--item-size) * 0.75);
+	--slot-width: calc(var(--item-size) * 0.85);
+	--slot-height: calc(var(--item-size) * 0.85);
 	width: calc(var(--slot-width) * 2 + 0.5rem);
+	/* A grid whose single column is only as wide as the slots, so the header stays centered over them while justify-content pushes them toward the other group. */
+	display: grid;
+	align-content: start;
 
-	/* auto-fit collapses unused columns, so a single slot is centered under the label. */
 	.group-slots {
-		grid-template-columns: repeat(auto-fit, var(--slot-width));
-		justify-content: center;
+		grid-template-columns: var(--slot-width);
+	}
+
+	.group-slots:has(> :nth-child(2)) {
+		grid-template-columns: repeat(2, var(--slot-width));
 	}
 }
 
+/* Inner padding spaces the concert and place apart; border-box keeps it inside the reserved width, so the albums don't move. */
+.group-concert {
+	justify-content: end;
+	box-sizing: border-box;
+	padding-inline-end: 2.5rem;
+}
+
+.group-place {
+	justify-content: start;
+	box-sizing: border-box;
+	padding-inline-start: 2.5rem;
+}
+
 .group-header {
+	opacity: 0.5;
 	text-align: center;
 	white-space: nowrap;
 	font-size: 0.8em;
