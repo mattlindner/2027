@@ -23,11 +23,13 @@
 	}
 }
 
-/* Concerts and places are squares a bit bigger than an album, up to two per row. Each group is only as wide as its slots, so the left column is no wider than its content. */
+/* Concerts and places are squares, up to two per row. Each group is only as wide as its slots, so the left column is no wider than its content.
+   Sized so the left column is exactly as tall as the albums, putting the bottom of the films level with the bottom of the albums:
+   three album rows (3 × 0.75) and their two gaps, minus the films (1 item tall), the Films header (1.2em, see .group-header) and the 1rem gap above it. */
 .group-concert,
 .group-place {
-	--slot-width: calc(var(--item-size) * 0.85);
-	--slot-height: calc(var(--item-size) * 0.85);
+	--slot-width: calc(var(--item-size) * 1.25 + 0.5rem - 1.2em - 1rem);
+	--slot-height: var(--slot-width);
 
 	.group-slots {
 		grid-template-columns: var(--slot-width);
@@ -43,6 +45,8 @@
 	text-align: center;
 	white-space: nowrap;
 	font-size: 0.8em;
+	/* 1.5 × 0.8em = 1.2em of the group's font size; the concert and place sizing depends on it. */
+	line-height: 1.5;
 }
 
 .group-slots {

@@ -32,12 +32,12 @@
 		gap: 3rem;
 	}
 
-	/* Concerts and places at the top, films at the bottom, each inset slightly from the albums' top and bottom edges. */
+	/* Concerts and places at the top, films at the bottom. The concert and place size makes this column as tall as the albums (see MediaGroup.css), so the 1rem gap there must match this one. */
 	.groups-left {
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		padding-block-end: 1.5rem;
+		gap: 1rem;
 	}
 
 	.groups-top {
