@@ -9,7 +9,7 @@ import media, { type Concert, type Film, type Media, type Music, type Place } fr
    Constants
 ============================ */
 
-const IMAGE_SIZE = 500
+const IMAGE_SIZE = 600
 const IMAGE_QUALITY = 100
 const PUBLIC_DIR = "./public"
 const MEDIA_PATH = "./src/media/index.json"
