@@ -29,7 +29,7 @@
 
 	.groups {
 		display: flex;
-		gap: 1rem;
+		gap: 3rem;
 	}
 
 	/* Concerts and places at the top, films at the bottom, each inset slightly from the albums' top and bottom edges. */
@@ -42,7 +42,8 @@
 
 	.groups-top {
 		display: flex;
-		gap: 0.25rem;
+		justify-content: center;
+		gap: 5.25rem;
 	}
 
 	/* Mobile-only markup. */
