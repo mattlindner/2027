@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "date": "2027-01-01",
+        "type": "music",
+        "rym": "https://rateyourmusic.com/release/album/the-roots/game-theory/",
+        "artist": "The Roots",
+        "album": "Game Theory",
+        "image": "music-game-theory_the-roots.jpg"
+    }
+]
